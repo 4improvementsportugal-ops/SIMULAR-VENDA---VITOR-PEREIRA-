@@ -27,6 +27,7 @@
   --sombra:0 20px 50px -20px rgba(28,44,65,0.25);
   --raio:22px;
   --raio-sm:14px;
+  --alt-cabecalho:64px;
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
@@ -60,9 +61,10 @@ a{color:inherit}
   backdrop-filter:blur(10px);
   border-bottom:1px solid var(--borda);
 }
+.cabecalho{height:var(--alt-cabecalho)}
 .cabecalho .envolucro{
+  height:100%;
   display:flex;align-items:center;justify-content:space-between;
-  padding-top:9px;padding-bottom:9px;
 }
 .marca img{height:38px;width:auto;border-radius:7px}
 .btn-cabecalho{
@@ -78,15 +80,19 @@ a{color:inherit}
 /* ===== HERO ===== */
 .hero{
   position:relative;
-  padding:32px 0 40px;
+  min-height:calc(100svh - var(--alt-cabecalho));
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:36px 0;
   background:
-    radial-gradient(600px 400px at 92% -6%, rgba(163,112,32,0.12), transparent 60%),
-    radial-gradient(500px 380px at -6% 100%, rgba(28,44,65,0.08), transparent 60%);
+    radial-gradient(700px 460px at 50% -10%, rgba(163,112,32,0.12), transparent 62%),
+    radial-gradient(600px 420px at 50% 110%, rgba(28,44,65,0.08), transparent 62%);
 }
 .hero .envolucro{
-  display:grid;grid-template-columns:1fr;gap:22px;align-items:center;
+  display:flex;flex-direction:column;align-items:center;text-align:center;
 }
-.hero-texto{max-width:560px}
+.hero-texto{max-width:620px;display:flex;flex-direction:column;align-items:center}
 .hero-texto .rotulo{margin-bottom:10px;display:block}
 .hero-texto h1{
   font-size:clamp(27px,7.4vw,46px);
@@ -100,15 +106,15 @@ a{color:inherit}
   font-size:0.68em;font-weight:500;margin-top:4px;
 }
 .hero-texto p.sub{
-  margin-top:14px;font-size:16px;color:var(--texto-suave);max-width:500px;
+  margin-top:14px;font-size:16px;color:var(--texto-suave);max-width:480px;
 }
-.selos{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:16px}
+.selos{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 16px;margin-top:16px}
 .selo{
   display:flex;align-items:center;gap:8px;
   font-size:13px;font-weight:600;color:var(--principal);
 }
 .selo svg{width:16px;height:16px;flex-shrink:0;color:var(--destaque)}
-.hero-acoes{margin-top:18px;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.hero-acoes{margin-top:18px;display:flex;flex-direction:column;align-items:center;gap:10px}
 .btn-primario{
   display:inline-flex;align-items:center;gap:10px;
   background:var(--principal);color:#fff;
@@ -121,48 +127,16 @@ a{color:inherit}
 .btn-primario svg{width:18px;height:18px}
 .nota-micro{font-size:12.5px;color:var(--texto-fraco)}
 
-.hero-visual{
-  position:relative;order:-1;
-  border-radius:28px;
-  aspect-ratio:16/10;
-  max-height:34svh;
-  overflow:hidden;
-  background:linear-gradient(155deg,var(--principal) 0%, var(--principal-escuro) 100%);
-  box-shadow:var(--sombra);
-}
-.hero-visual svg{width:100%;height:100%}
-.cartao-flutuante{
-  position:absolute;left:12px;bottom:12px;right:auto;
-  background:rgba(255,255,255,0.92);
-  backdrop-filter:blur(8px);
-  border-radius:16px;
-  padding:12px 16px;
-  display:flex;align-items:center;gap:10px;
-  box-shadow:0 10px 30px -12px rgba(16,26,41,0.4);
-  max-width:calc(100% - 24px);
-}
-.cartao-flutuante .icone{
-  width:34px;height:34px;border-radius:10px;
-  background:var(--principal);
-  display:flex;align-items:center;justify-content:center;flex-shrink:0;
-}
-.cartao-flutuante .icone svg{width:18px;height:18px;color:var(--destaque-claro)}
-.cartao-flutuante .texto{font-size:12.5px;font-weight:700;color:var(--principal);line-height:1.25}
-
 @media(min-width:900px){
-  .hero{padding:88px 0 70px}
-  .hero .envolucro{grid-template-columns:1.05fr 0.95fr;gap:64px}
-  .hero-visual{order:0;aspect-ratio:4/3;max-height:none}
-  .cartao-flutuante{left:-34px;right:auto;bottom:32px}
-  .hero-texto h1{font-size:clamp(38px,3.6vw,54px)}
-  .hero-texto .rotulo{margin-bottom:16px}
-  .hero-texto h1 em{margin-top:6px}
-  .hero-texto p.sub{margin-top:22px;font-size:16.5px}
-  .selos{gap:10px 18px;margin-top:26px}
-  .hero-acoes{margin-top:30px}
+  .hero-texto h1{font-size:clamp(38px,3.6vw,56px)}
+  .hero-texto .rotulo{margin-bottom:18px}
+  .hero-texto h1 em{margin-top:8px}
+  .hero-texto p.sub{margin-top:24px;font-size:17.5px;max-width:540px}
+  .selos{gap:10px 20px;margin-top:30px}
+  .hero-acoes{margin-top:34px}
 }
 @media(max-height:700px){
-  .hero-visual{max-height:26svh}
+  .hero{min-height:auto;padding:28px 0}
 }
 
 /* ===== SECÇÃO DE CONFIANÇA ===== */
@@ -353,41 +327,6 @@ a{color:inherit}
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </button>
           <span class="nota-micro">Sem custos. Sem compromisso.</span>
-        </div>
-      </div>
-
-      <div class="hero-visual" aria-hidden="true">
-        <svg viewBox="0 0 480 360" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="ceu" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#324a68"/>
-              <stop offset="1" stop-color="#101a29"/>
-            </linearGradient>
-          </defs>
-          <rect width="480" height="360" fill="url(#ceu)"/>
-          <g opacity="0.9" stroke="#c48a3c" stroke-width="1.6" fill="none">
-            <polyline points="40,300 40,150 90,150 90,300"/>
-            <polyline points="90,300 90,110 170,80 250,110 250,300"/>
-            <polyline points="290,300 290,170 360,170 360,300"/>
-            <polyline points="360,300 360,200 430,200 430,300"/>
-            <line x1="20" y1="300" x2="460" y2="300"/>
-          </g>
-          <g opacity="0.55" fill="#c48a3c">
-            <rect x="110" y="130" width="10" height="10"/>
-            <rect x="130" y="130" width="10" height="10"/>
-            <rect x="110" y="150" width="10" height="10"/>
-            <rect x="130" y="150" width="10" height="10"/>
-            <rect x="200" y="150" width="10" height="10"/>
-            <rect x="220" y="150" width="10" height="10"/>
-            <rect x="300" y="190" width="9" height="9"/>
-            <rect x="320" y="190" width="9" height="9"/>
-            <rect x="340" y="190" width="9" height="9"/>
-          </g>
-          <circle cx="400" cy="70" r="26" fill="#e6c179" opacity="0.85"/>
-        </svg>
-        <div class="cartao-flutuante">
-          <span class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></span>
-          <span class="texto">Dois minutos.<br>Sem compromisso.</span>
         </div>
       </div>
     </div>
